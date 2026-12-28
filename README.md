@@ -6,6 +6,12 @@ The package `calendar` draws the days of a month, or of a year.
 \use{calendar}
 ```
 
+It comes with texish. A project with a manifest names it, with the version that it is set with:
+
+```sh
+texish add calendar
+```
+
 ## Example
 
 ```texish

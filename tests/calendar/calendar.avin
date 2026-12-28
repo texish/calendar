@@ -1,10 +1,20 @@
-module tests.packages.diagrams
+module calendar
 
 // The `calendar` package: a month is a title bar, a header of weekdays, the lines of the grid, and the number of
 // each day at the top right of its cell. In type of 10 points a cell is 32 wide, and a number 5.5 from its right.
-import tests.engine.assertNear
-import tests.typeset.{arcsIn, runsIn}
 import texish.layout.{Anchor, PictureOp}
+
+import texish.testing.{
+  arcsIn,
+  assertNear,
+  attempt as attempted,
+  diagram,
+  Diagram,
+  Label,
+  refuses,
+  runsIn,
+  tone,
+}
 
 private month(source: string) -> Diagram = diagram(s"\\use{calendar}$source")
 
