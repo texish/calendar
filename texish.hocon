@@ -3,5 +3,5 @@ package {
   version = "1.0.0"
   license = "ISC"
   texish = "0.0.4"
-  description = "A month or a year"
+  description = "Calendars of a month or a whole year"
 }
