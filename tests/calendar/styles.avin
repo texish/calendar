@@ -4,7 +4,18 @@ module calendar
 // type of a word has grown.
 import texish.layout.{Box, PictureOp}
 
-import texish.testing.{firstPicture, inkOf, inkOfPaint, Look as Setting, lookOf as settingOf, looksIn as wordsIn, opsOf, penWidths, strokeInks as strokes, using}
+import texish.testing.{
+  firstPicture,
+  inkOf,
+  inkOfPaint,
+  Look as Setting,
+  lookOf as settingOf,
+  looksIn as wordsIn,
+  opsOf,
+  penWidths,
+  strokeInks as strokes,
+  using,
+}
 
 private val black = "#000000"
 private val blue = "#0000ff"
