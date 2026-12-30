@@ -15,9 +15,9 @@ texish add calendar
 ## Example
 
 ```texish
-\use{calendar}
+\usepackage{calendar}
 
-\calendar mark:{3 10 17 24} today:19 weekstart:monday {2027}{6}
+\calendar[mark=3 10 17 24, today=19, weekstart=monday]{2027}{6}
 ```
 
 It is June 2027, with its name and the names of the weekdays over the days. The first column is Monday. The four Thursdays
@@ -33,7 +33,7 @@ The month is a number from 1 to 12.
 
 | Option | What it is | Default |
 |---|---|---|
-| `mark:` | the days to tint: `mark:{3 10 17}` | none |
+| `mark:` | the days to tint: `mark={3 10 17}` | none |
 | `today:` | the one day that stands out, on a disc | none |
 | `weekstart:` | the day that is in the first column | `calendarweekstart` |
 | `weekend:` | the days that are set apart, `weekend:{friday saturday}`; `{}` for none | `calendarweekend` |
@@ -45,13 +45,13 @@ The month is a number from 1 to 12.
 The month in which a document is set, with its day on a disc:
 
 ```texish
-\calendar compact:on today:{\the{today.day}} {\the{today.year}}{\the{today.month}}
+\calendar[compact, today=\the{today.day}]{\the{today.year}}{\the{today.month}}
 ```
 
 Two months in one line, level at head and foot:
 
 ```texish
-\calendar compact:on rows:6 {2027}{1} \quad \calendar compact:on rows:6 {2027}{2}
+\calendar[compact, rows=6]{2027}{1} \quad \calendar[compact, rows=6]{2027}{2}
 ```
 
 ## \yearcalendar
@@ -68,12 +68,12 @@ It takes the options of `\calendar`, but for `rows:`. These are different:
 | Option | What it is | Default |
 |---|---|---|
 | `columns:` | how many months stand side by side, from 1 to 12 | `3` |
-| `mark:`, `today:` | days as month and number: `mark:{1-1 7-4 12-25}` | none |
+| `mark:`, `today:` | days as month and number: `mark={1-1 7-4 12-25}` | none |
 | `width:` | how wide the whole is | the width of the line |
 | `compact:` | `off` draws the lines around the days | `on` |
 
 ```texish
-\yearcalendar columns:4 mark:{1-1 7-4 12-25} {2027}
+\yearcalendar[columns=4, mark=1-1 7-4 12-25]{2027}
 ```
 
 ## Another language
@@ -91,7 +91,7 @@ The options `weekstart:` and `weekend:` take the English names in every language
 
 ## Settings
 
-Set a word, a color or a list with `\set`, a length in `em` or a style with `\def`, after `\use{calendar}`.
+Set a word, a color or a list with `\set`, a length in `em` or a style with `\newcommand`, after `\usepackage{calendar}`.
 
 | Name | What it is | Default |
 |---|---|---|
@@ -123,7 +123,7 @@ Set a word, a color or a list with `\set`, a length in `em` or a style with `\de
 A day that the month does not have:
 
 ```texish error
-\calendar mark:{31}{2027}{6}
+\calendar[mark=31]{2027}{6}
 ```
 
 ```text
@@ -133,7 +133,7 @@ A day that the month does not have:
 A day of a year without its month:
 
 ```texish error
-\yearcalendar mark:{4}{2027}
+\yearcalendar[mark=4]{2027}
 ```
 
 ```text
@@ -143,7 +143,7 @@ A day of a year without its month:
 The first day of the week by a number, or by a name that is not English:
 
 ```texish error
-\calendar weekstart:1 {2027}{6}
+\calendar[weekstart=1]{2027}{6}
 ```
 
 ```text

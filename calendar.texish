@@ -1,19 +1,19 @@
 // calendar — the days of a month, or of a year. A whole one:
 //
-//     \use{calendar}
-//     \calendar mark:{3 10 17 24} today:19 weekstart:monday {2027}{6}
+//     \usepackage{calendar}
+//     \calendar[mark=3 10 17 24, today=19, weekstart=monday]{2027}{6}
 //
 // \calendar takes the year and the number of the month, and \yearcalendar the year:
 //
-//     \yearcalendar columns:3 mark:{1-1 7-4 12-25} {2027}
+//     \yearcalendar[columns=3, mark=1-1 7-4 12-25]{2027}
 //
 // mark: has the days to tint, today: the one day that stands out, on a disc. In a year a day is its month and its
 // number, as in the dates of ISO 8601: 7-4 is the fourth of July.
 //
 // The month that the document is set in, with its day on a disc, and the year:
 //
-//     \calendar today:{\the{today.day}} {\the{today.year}}{\the{today.month}}
-//     \yearcalendar today:{\the{today.month}-\the{today.day}} {\the{today.year}}
+//     \calendar[today=\the{today.day}]{\the{today.year}}{\the{today.month}}
+//     \yearcalendar[today=\the{today.month}-\the{today.day}]{\the{today.year}}
 //
 // The other options, of both commands:
 //
@@ -30,55 +30,55 @@
 //
 // The days are those of the Gregorian calendar, however early the year.
 
-\use{typefaces}
-\use{drawing}
+\usepackage{typefaces}
+\usepackage{drawing}
 
-// ---- Configuration (override with \set after \use, a style or a length by defining it again) ----
+// ---- Configuration (override with \set after \usepackage, a style or a length by defining it again) ----
 \set calendarweekstart {sunday}                // the first day of the week
 \set calendarweekend {saturday sunday}         // the days set apart: {friday saturday} in Egypt, {sunday} in India
 \set calendarmonthnames {January February March April May June July August September October November December}
 \set calendarweekdaynames {Sun Mon Tue Wed Thu Fri Sat}  // from Sunday on, whatever day the week begins with
 
-\def calendarcellwidth {3.2em}                 // the room of a day
-\def calendarcellheight {2.7em}
-\def calendarcompactwidth {2.2em}              // the same with compact:on, and in a year
-\def calendarcompactheight {1.6em}
-\def calendartitleheight {2.1em}               // the room of the name of the month
-\def calendarheadheight {1.7em}                // the room of the names of the weekdays
-\def calendarpad {0.55em}                      // from a number to the lines at its right and above it
-\def calendargap {2em}                         // from month to month of a year
-\def calendarrule {0.4pt}                      // the thickness of the lines
+\newcommand{\calendarcellwidth}{3.2em}                 // the room of a day
+\newcommand{\calendarcellheight}{2.7em}
+\newcommand{\calendarcompactwidth}{2.2em}              // the same with compact:on, and in a year
+\newcommand{\calendarcompactheight}{1.6em}
+\newcommand{\calendartitleheight}{2.1em}               // the room of the name of the month
+\newcommand{\calendarheadheight}{1.7em}                // the room of the names of the weekdays
+\newcommand{\calendarpad}{0.55em}                      // from a number to the lines at its right and above it
+\newcommand{\calendargap}{2em}                         // from month to month of a year
+\newcommand{\calendarrule}{0.4pt}                      // the thickness of the lines
 
-\def calendarrulecolor {\drawingcolor}         // the lines
+\newcommand{\calendarrulecolor}{\drawingcolor}         // the lines
 \set calendartitlefill {none}                  // behind the name of the month; none, or a color
 \set calendarheadfill {none}                   // behind the names of the weekdays; none, or a color
-\def calendarweekendfill {\drawingfill}        // the columns of the weekend; none, auto or a color
+\newcommand{\calendarweekendfill}{\drawingfill}        // the columns of the weekend; none, auto or a color
 \set calendarmarkfill {auto}                   // the days of mark:; auto is a darker tint of the page
 \set calendartodayfill {auto}                  // the disc of today:; auto is the color of the text
 
-\def calendaryearstyle {\typeface{\headingfont}\fontsize{2em}\bfseries}      // the year over its months
-\def calendartitlestyle {\typeface{\headingfont}\fontsize{1.15em}\bfseries}  // the name of a month
-\def calendarheadstyle {\inplace\drawinglabelstyle}                          // the names of the weekdays
-\def calendardaystyle {\inplace\drawingstyle}                                // the numbers of the days
-\def calendarweekendstyle {}                                                 // those of the weekend, and its names, over that
-\def calendartodaystyle {\color{\thepagecolor}}                              // the number on the disc, over that
+\newcommand{\calendaryearstyle}{\typeface{\headingfont}\fontsize{2em}\bfseries}      // the year over its months
+\newcommand{\calendartitlestyle}{\typeface{\headingfont}\fontsize{1.15em}\bfseries}  // the name of a month
+\newcommand{\calendarheadstyle}{\inplace\drawinglabelstyle}                          // the names of the weekdays
+\newcommand{\calendardaystyle}{\inplace\drawingstyle}                                // the numbers of the days
+\newcommand{\calendarweekendstyle}{}                                                 // those of the weekend, and its names, over that
+\newcommand{\calendartodaystyle}{\color{\thepagecolor}}                              // the number on the disc, over that
 
 // ================================================================================
 // Mistakes. \calendarCommand is the command that is being carried out.
 
-\def calendarFail words {\error{\textbackslash{}\calendarCommand: \words}}
+\newcommand{\calendarFail}[words]{\error{\textbackslash{}\calendarCommand: \words}}
 
-\def calendarOn option value {
+\newcommand{\calendarOn}[option, value]{
   \if {value != "on" and value != "off"}\calendarFail{\option: is on or off, not '\value'}\fi
   \the{value = "on"}}
 
 // Whether a text is a whole number, without a sign.
-\def calendarIsNumber text {
+\newcommand{\calendarIsNumber}[text]{
   \set others {\filter\c{\characters{\text}}{c not in "0123456789"}}
   \the{given(text) and size(others) = 0}}
 
 // \calendarCheckDay{month}{day}: that the month has the day.
-\def calendarCheckDay month= day {
+\newcommand{\calendarCheckDay}[month: value, day]{
   \set long = {calendarLength(month) + 0}
   \if {not calendarIsNumber(day)}\calendarFail{'\day' is not the number of a day}\fi
   \if {day + 0 < 1 or day + 0 > long}
@@ -90,8 +90,8 @@
 
 \set calendarWeekdays {\map{sunday 0 monday 1 tuesday 2 wednesday 3 thursday 4 friday 5 saturday 6}}
 
-\def calendarWeekday option day {
-  \set dayKey = {downcase(day)}
+\newcommand{\calendarWeekday}[option, day]{
+  \set dayKey = {MakeLowercase(day)}
   \if {dayKey not in calendarWeekdays}
     \calendarFail{\option: there is no day '\day'; there are sunday, monday, tuesday, wednesday, thursday, friday and saturday}
   \fi
@@ -99,7 +99,7 @@
 
 // How many days a month of \calendarYear has: February one more in every fourth year, but not in the last of a century,
 // except every fourth.
-\def calendarLength month= {
+\newcommand{\calendarLength}[month: value]{
   \set year {\calendarYear}
   \if {month = 2 and (year % 4 = 0 and year % 100 != 0 or year % 400 = 0)}29\else
     \the{nth(words("31 28 31 30 31 30 31 31 30 31 30 31"), month)}
@@ -107,37 +107,37 @@
 
 // The weekday of the first of a month. January and February are counted with the year before, so that the day that is
 // added is the last of its year.
-\def calendarFirst month= {
+\newcommand{\calendarFirst}[month: value]{
   \set shift = {floor((14 - month) / 12)}
   \set year = {calendarYear - shift}
   \the{(1 + year + floor(year / 4) - floor(year / 100) + floor(year / 400) + floor(31 * (month + 12 * shift - 2) / 12)) % 7}}
 
 // How many empty cells are before the first, and how many weeks the month is spread over.
-\def calendarOffset month= {\the{(calendarFirst(month) - calendarStart + 7) % 7}}
-\def calendarWeeks month= {\the{floor((calendarOffset(month) + calendarLength(month) - 1) / 7) + 1}}
+\newcommand{\calendarOffset}[month: value]{\the{(calendarFirst(month) - calendarStart + 7) % 7}}
+\newcommand{\calendarWeeks}[month: value]{\the{floor((calendarOffset(month) + calendarLength(month) - 1) / 7) + 1}}
 
 // ================================================================================
 // Measures and colors
 
-\def calendarPoints length= {\the{(length + 0pt) / 1pt}}
+\newcommand{\calendarPoints}[length: value]{\the{(length + 0pt) / 1pt}}
 
 // The tint of a day of mark: the page with so much of the text in it that it is told from the weekend.
-\def calendarTint {
+\newcommand{\calendarTint}{
   \set page = {head(oklchof(thepagecolor))}
   \set ink = {head(oklchof(thecolor))}
   \oklch{\the{page + 0.17 * (ink - page)}}{0.012}{259.8}}
 
-\def calendarMarkPaint {\if {calendarmarkfill = "auto"}\calendarTint\else\calendarmarkfill\fi}
+\newcommand{\calendarMarkPaint}{\if {calendarmarkfill = "auto"}\calendarTint\else\calendarmarkfill\fi}
 
 // \calendarArea{color}{x}{y}{width}{height}: a rectangle that hangs from the point at its upper left, or nothing.
-\def calendarArea paint x= y= width= height= {
+\newcommand{\calendarArea}[paint, x: value, y: value, width: value, height: value]{
   \if {paint != "none"}
     \fill{\drawingPaint{\paint}}\nostroke
     \rect{(x, y - height) width height}
   \fi}
 
 // What the options of both commands say, for what is drawn after it.
-\def calendarTake year weekstart weekend compact {
+\newcommand{\calendarTake}[year, weekstart, weekend, compact]{
   \if {not calendarIsNumber(year)}\calendarFail{'\year' is not a year}\fi
   \keep\set calendarYear = {year + 0}
   \keep\set calendarStart = {calendarWeekday("weekstart", weekstart)}
@@ -149,7 +149,7 @@
 // \calendarFit{width}{months}: the size of the type, and with it of all that goes by it, with which so many months in a
 // row are as wide as that. The cells then fill it to the point, though their width may be one that the type does not
 // change.
-\def calendarFit width= months= {
+\newcommand{\calendarFit}[width: value, months: value]{
   \set cell = {calendarPoints(\if {calendarCompact}\calendarcompactwidth\else\calendarcellwidth\fi)}
   \set gaps = {(months - 1) * calendarPoints(calendargap)}
   \if {width != "auto"}
@@ -165,10 +165,10 @@
   \keep\set calendarBetween = {calendarPoints(calendargap)}}
 
 // How high a month with so many weeks is.
-\def calendarHeight weeks= {\the{calendarTitleH + calendarHeadH + weeks * calendarCellH}}
+\newcommand{\calendarHeight}[weeks: value]{\the{calendarTitleH + calendarHeadH + weeks * calendarCellH}}
 
 // \calendarScaled{scale}{…}: the drawing as a box in the line.
-\def calendarScaled scale= body {
+\newcommand{\calendarScaled}[scale: value, body]{
   \if {scale <= 0}\calendarFail{scale: is more than 0, not \the\scale}\fi
   \if {scale = 1}\mbox{\body}\else\mbox{\scalebox{\scale}{\body}}\fi}
 
@@ -176,7 +176,7 @@
 // \calendarMonth{month}{weeks}{title}{marked days}: draws a month, with \calendarToday on a disc, or no day where that
 // is 0. Its upper left corner is at (0, 0).
 
-\def calendarMonth month= weeks= title marked= {
+\newcommand{\calendarMonth}[month: value, weeks: value, title, marked: value]{
   \set calendarBefore = {calendarOffset(month)}
   \set calendarDays = {calendarLength(month)}
   \set calendarW = {7 * calendarCellW}
@@ -206,7 +206,7 @@
 // Where a day is: \calendarX and \calendarY are the left and the top of its cell, \calendarRight the right end of its
 // number and \calendarBase the line that it stands on. Without lines around them the numbers are in the middle of their
 // columns, the units under the units.
-\def calendarPlace day= {
+\newcommand{\calendarPlace}[day: value]{
   \set cell = {calendarBefore + day - 1}
   \keep\set calendarColumn = {cell % 7}
   \keep\set calendarX = {calendarColumn * calendarCellW}
@@ -221,19 +221,19 @@
   \fi}
 
 // The disc of today, large enough for a number of two figures and never larger than the cell.
-\def calendarDisc {
+\newcommand{\calendarDisc}{
   \fill{\drawingInk{\calendartodayfill}}\nostroke
   \set high = {calendarFigureH / 2}
   \set across = {calendarFiguresW / 2}
   \circle{(calendarRight - across, calendarBase + high) {min(1.15 * sqrt(high ^ 2 + across ^ 2), calendarCellW / 2, calendarCellH / 2)}}}
 
-\def calendarTinted day= {
+\newcommand{\calendarTinted}[day: value]{
   \calendarPlace{day}
   \calendarArea{\calendarMarkPaint}{calendarX}{calendarY}{calendarCellW}{calendarCellH}}
 
 // The lines around the cells, those without a day too, or one line under the names of the weekdays.
-\def calendarLines {
-  \nofill\stroke{\drawingInk{\calendarrulecolor}}\linewidth{\calendarrule}\linecap{square}
+\newcommand{\calendarLines}{
+  \nofill\stroke{\drawingInk{\calendarrulecolor}}\linethickness{\calendarrule}\linecap{square}
   \line{(0, calendarTop) (calendarW, calendarTop)}
   \if {not calendarCompact}
     \for\row{\range{1}{\calendarRows}}{\line{(0, calendarTop - row * calendarCellH) (calendarW, calendarTop - row * calendarCellH)}}
@@ -242,7 +242,7 @@
 
 // The number of a day, on a disc where it is today. All of a row stand on one line, whatever the heights of their
 // figures are.
-\def calendarDay day= {
+\newcommand{\calendarDay}[day: value]{
   \calendarPlace{day}
   \set chosen = {day = calendarToday}
   \if {chosen}\calendarDisc\fi
@@ -253,12 +253,12 @@
   \set wide = {calendarPoints(wd("calendarNumber"))}
   \set left = {calendarRight - wide}
   \if {chosen}\set left = {calendarRight - (calendarFiguresW + wide) / 2}\fi
-  \at anchor:baseline {(left, calendarBase)}{\copy calendarNumber}}
+  \at[anchor=baseline]{(left, calendarBase)}{\copy calendarNumber}}
 
 // ================================================================================
 // The commands
 
-\def calendar [mark marks:] [today:] [weekstart:\calendarweekstart] [weekend:\calendarweekend] [rows="auto"] [width="auto"] [scale=1] [compact:off] year month {
+\newcommand{\calendar}[mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, rows: value = "auto", width: value = "auto", scale: value = 1, compact=off, year, month]{
   \set calendarCommand {calendar}
   \calendarTake{\year}{\weekstart}{\weekend}{\compact}
   \if {not calendarIsNumber(month)}\calendarFail{the month is a number from 1 to 12, not '\month'}\fi
@@ -274,12 +274,12 @@
   \calendarScaled{scale}{
     \calendarFit{width}{1}
     \set high = {calendarHeight(weeks)}
-    \picture width:{7 * calendarCellW} height:{high} {
+    \picture[width=7 * calendarCellW, height=high]{
       \translate{0 \high}
       \calendarMonth{month}{weeks}{\the{nth(words(calendarmonthnames), month)} \the\calendarYear}{words(marks)}}}}
 
 // \calendarDate{date}: that 7-4 is a day of the year, as "7 4".
-\def calendarDate date {
+\newcommand{\calendarDate}[date]{
   \set parts = {split(date, "-")}
   \if {size(parts) != 2}\calendarFail{'\date' is not a month and a day, as 7-4 is}\fi
   \set month = {parts[1]}
@@ -287,7 +287,7 @@
   \if {month < 1 or month > 12}\calendarFail{there is no month \month{} for '\date'; they are 1 to 12}\fi
   \calendarCheckDay{month}{\the{parts[2]}}\the{month + 0} \the{parts[2] + 0}}
 
-\def yearcalendar [columns=3] [mark marks:] [today:] [weekstart:\calendarweekstart] [weekend:\calendarweekend] [width=hsize] [scale=1] [compact:on] year {
+\newcommand{\yearcalendar}[columns: value = 3, mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, width: value = hsize, scale: value = 1, compact=on, year]{
   \set calendarCommand {yearcalendar}
   \calendarTake{\year}{\weekstart}{\weekend}{\compact}
   \if {columns < 1 or columns > 12 or columns % 1 != 0}\calendarFail{columns: is a whole number from 1 to 12, not \the\columns}\fi
@@ -309,8 +309,8 @@
       \for\month{\range{\first}{\the{min(12, first + columns - 1)}}}{\set most = {max(most, calendarWeeks(month))}}
       \set heights = {append(heights, most)}
       \set high = {high + calendarBetween + calendarHeight(most)}}
-    \picture width:{columns * step - calendarBetween} height:{high} {
-      \at anchor:baseline {((columns * step - calendarBetween - calendarPoints(wd("calendarYearBox"))) / 2, high - yearHigh)}{\copy calendarYearBox}
+    \picture[width=columns * step - calendarBetween, height=high]{
+      \at[anchor=baseline]{((columns * step - calendarBetween - calendarPoints(wd("calendarYearBox"))) / 2, high - yearHigh)}{\copy calendarYearBox}
       \set y = {high - yearHigh}
       \for\month{\range{1}{12}}{
         \set column = {(month - 1) % columns}

@@ -16,7 +16,7 @@ import texish.testing.{
   tone,
 }
 
-private month(source: string) -> Diagram = diagram(s"\\use{calendar}$source")
+private month(source: string) -> Diagram = diagram(s"\\usepackage{calendar}$source")
 
 // The numbers of the days, which come after the title and the seven weekdays.
 private days(source: string) -> Vector[Label] = month(source).labels.drop(8)
@@ -44,9 +44,9 @@ leapYears()
 firstWeekday()
   assertNear(rightEdge(days(raw"\calendar{2026}{6}")(0)), 2.0 * cell - pad, 0.001)
   for monday in [
-    raw"\calendar weekstart:monday {2026}{6}",
+    raw"\calendar[weekstart=monday]{2026}{6}",
     raw"\set calendarweekstart {monday}\calendar{2026}{6}",
-    raw"\calendar weekstart:Monday {2026}{6}",
+    raw"\calendar[weekstart=Monday]{2026}{6}",
     raw"\set calendarweekstart {MONDAY}\calendar{2026}{6}",
   ]
     assertNear(rightEdge(days(monday)(0)), cell - pad, 0.001)
@@ -60,14 +60,14 @@ private discs(source: string) -> int = month(source).ops.count(_ is PictureOp.Ar
 @test("the day of today: is on a disc")
 today()
   val plain = raw"\calendar{2026}{6}"
-  val marked = raw"\calendar today:15 {2026}{6}"
+  val marked = raw"\calendar[today=15]{2026}{6}"
   assertEq((regions(plain), discs(plain)), (2, 0))
   assertEq((regions(marked), discs(marked)), (3, 1))
 
 @test("the number on the disc is in its middle, and has the color of the page")
 todayNumber()
   for day in [5, 15]
-    val drawn = month(s"\\calendar today:$day {2026}{6}")
+    val drawn = month(s"\\calendar[today=$day]{2026}{6}")
     val number = drawn.label(day.toString)
     val (x, y, r) = arcsIn(drawn.ops)(0)
     assertNear(number.at.0 + number.box.width / 2.0, x, 0.001)
@@ -78,9 +78,9 @@ todayNumber()
 
 @test("the days of mark: are filled")
 markedDays()
-  assertEq(regions(raw"\calendar mark:{6 25 26} {2026}{6}"), 5)
-  assertEq(regions(raw"\calendar mark:6 today:15 {2026}{6}"), 4)
-  val cells = month(raw"\set calendarmarkfill {crimson}\calendar mark:{6} {2026}{6}")
+  assertEq(regions(raw"\calendar[mark=6 25 26]{2026}{6}"), 5)
+  assertEq(regions(raw"\calendar[mark=6, today=15]{2026}{6}"), 4)
+  val cells = month(raw"\set calendarmarkfill {crimson}\calendar[mark=6]{2026}{6}")
     .shapes
     .filter(_.fill == Some(tone("crimson")))
   assertEq(cells.length, 1)
@@ -111,7 +111,7 @@ weekendColumns()
 @test("rows: gives a month room for so many weeks, so that all are equally high")
 equalRows()
   high(month: int, options: string) -> real =
-    diagram(s"\\use{calendar}\\calendar $options {2027}{$month}").box.height
+    diagram(s"\\usepackage{calendar}\\calendar $options {2027}{$month}").box.height
   // February 2027 has five rows, and May six
   assert(high(5, "") > high(2, ""))
   assertNear(high(2, "rows:6"), high(5, "rows:6"), 0.001)
@@ -123,11 +123,11 @@ widths()
     val made = month(s"\\calendar $options {2026}{6}")
     assertNear(made.box.width, if options contains "300" then 300.0 else 112.0, 0.001)
   // half as wide as in type of 10 points
-  val half = month(raw"\calendar width:112pt {2026}{6}")
+  val half = month(raw"\calendar[width=112pt]{2026}{6}")
   assertNear(runsIn(half.label("17").box)(0).font.size, 5.0, 0.001)
   assertNear(half.box.height, month(raw"\calendar{2026}{6}").box.height / 2.0, 0.001)
   widthOf(options: string) -> string =
-    attempted(s"\\use{calendar}\\setbox b \\hbox{\\calendar $options {2026}{6}}\\set wide {\\wd b}")
+    attempted(s"\\usepackage{calendar}\\setbox b \\hbox{\\calendar $options {2026}{6}}\\set wide {\\wd b}")
       .sound
       .value("wide")
       .toString
@@ -135,16 +135,16 @@ widths()
 
 @test("a month without lines has one, under the names of the weekdays")
 compactMonth()
-  assertEq(month(raw"\calendar compact:on {2026}{6}").segments.length, 1)
+  assertEq(month(raw"\calendar[compact]{2026}{6}").segments.length, 1)
   // five weeks: six lines across and eight down
   assertEq(month(raw"\calendar{2026}{6}").segments.length, 14)
   // the units stand under the units
-  val numbers = days(raw"\calendar compact:on {2026}{6}")
+  val numbers = days(raw"\calendar[compact]{2026}{6}")
   assertNear(rightEdge(numbers(0)), rightEdge(numbers(28)), 0.001)
 
 @test("a year has twelve months, in columns as wide as the line")
 wholeYear()
-  val year = diagram(raw"\use{calendar}\hsize 400pt\yearcalendar{2027}")
+  val year = diagram(raw"\usepackage{calendar}\hsize 400pt\yearcalendar{2027}")
   assertNear(year.box.width, 400.0, 0.001)
   assertEq(year.texts.head, "2027")
   assertEq(year.texts.count(_ == "Wed"), 12)
@@ -158,14 +158,14 @@ wholeYear()
     april.at.0 + april.box.width / 2.0,
     0.001,
   )
-  val four = diagram(raw"\use{calendar}\hsize 400pt\yearcalendar columns:4 {2027}")
+  val four = diagram(raw"\usepackage{calendar}\hsize 400pt\yearcalendar[columns=4]{2027}")
   assertNear(four.label("April").at.1, four.label("January").at.1, 0.001)
   assertNear(four.box.width, 400.0, 0.001)
 
 @test("the days of a year to mark are its months with their numbers")
 yearMarks()
   marked(options: string) -> Diagram =
-    diagram(s"\\use{calendar}\\set calendarmarkfill {crimson}\\yearcalendar $options {2027}")
+    diagram(s"\\usepackage{calendar}\\set calendarmarkfill {crimson}\\yearcalendar $options {2027}")
   val some = marked("mark:{1-1 07-04 12-25} today:6-19")
   assertEq(some.shapes.count(_.fill == Some(tone("crimson"))), 3)
   assertEq(some.ops.count(_ is PictureOp.Arc(_, _, _, _, _, _)), 1)
@@ -177,38 +177,38 @@ mistakes()
     (raw"\calendar{2026}{13}", raw"\calendar: there is no month 13; they are 1 to 12"),
     (raw"\calendar{2026}{June}", raw"\calendar: the month is a number from 1 to 12, not 'June'"),
     (raw"\calendar{MMXX}{6}", raw"\calendar: 'MMXX' is not a year"),
-    (raw"\calendar mark:{6 31} {2026}{6}", raw"\calendar: June 2026 has no day 31; it has 30"),
-    (raw"\calendar mark:0 {2026}{6}", raw"\calendar: June 2026 has no day 0; it has 30"),
-    (raw"\calendar today:29 {2027}{2}", raw"\calendar: February 2027 has no day 29; it has 28"),
-    (raw"\calendar mark:x {2026}{6}", raw"\calendar: 'x' is not the number of a day"),
+    (raw"\calendar[mark=6 31]{2026}{6}", raw"\calendar: June 2026 has no day 31; it has 30"),
+    (raw"\calendar[mark=0]{2026}{6}", raw"\calendar: June 2026 has no day 0; it has 30"),
+    (raw"\calendar[today=29]{2027}{2}", raw"\calendar: February 2027 has no day 29; it has 28"),
+    (raw"\calendar[mark=x]{2026}{6}", raw"\calendar: 'x' is not the number of a day"),
     (
-      raw"\calendar weekstart:mon {2026}{6}",
+      raw"\calendar[weekstart=mon]{2026}{6}",
       raw"\calendar: weekstart: there is no day 'mon'; there are sunday, monday, tuesday, wednesday",
     ),
-    (raw"\calendar rows:4 {2026}{6}", raw"\calendar: June 2026 has 5 rows, and rows: is 4"),
-    (raw"\calendar compact:yes {2026}{6}", raw"\calendar: compact: is on or off, not 'yes'"),
-    (raw"\calendar scale:0 {2026}{6}", raw"\calendar: scale: is more than 0, not 0"),
-    (raw"\yearcalendar mark:4 {2026}", raw"\yearcalendar: '4' is not a month and a day, as 7-4 is"),
-    (raw"\yearcalendar mark:7-32 {2026}", raw"\yearcalendar: July 2026 has no day 32; it has 31"),
-    (raw"\yearcalendar mark:13-1 {2026}", raw"\yearcalendar: there is no month 13 for '13-1'"),
+    (raw"\calendar[rows=4]{2026}{6}", raw"\calendar: June 2026 has 5 rows, and rows: is 4"),
+    (raw"\calendar[compact=yes]{2026}{6}", raw"\calendar: compact: is on or off, not 'yes'"),
+    (raw"\calendar[scale=0]{2026}{6}", raw"\calendar: scale: is more than 0, not 0"),
+    (raw"\yearcalendar[mark=4]{2026}", raw"\yearcalendar: '4' is not a month and a day, as 7-4 is"),
+    (raw"\yearcalendar[mark=7-32]{2026}", raw"\yearcalendar: July 2026 has no day 32; it has 31"),
+    (raw"\yearcalendar[mark=13-1]{2026}", raw"\yearcalendar: there is no month 13 for '13-1'"),
     (
-      raw"\yearcalendar columns:0 {2026}",
+      raw"\yearcalendar[columns=0]{2026}",
       raw"\yearcalendar: columns: is a whole number from 1 to 12, not 0",
     ),
   ]
-    refuses(s"\\use{calendar}$written", said)
+    refuses(s"\\usepackage{calendar}$written", said)
 
 @test("a day of the weekend that there is not is an error that names it")
 weekendMistake()
   for wrong in ["7", "Sat", "-1"]
     val said = s"weekend: there is no day '$wrong'; there are sunday, monday, "
-    refuses(s"\\use{calendar}\\calendar weekend:{friday $wrong} {2026}{6}", said)
-    refuses(s"\\use{calendar}\\set calendarweekend {friday $wrong}\\calendar{2026}{6}", said)
+    refuses(s"\\usepackage{calendar}\\calendar[weekend=friday $wrong]{2026}{6}", said)
+    refuses(s"\\usepackage{calendar}\\set calendarweekend {friday $wrong}\\calendar{2026}{6}", said)
 
 // The letters of February go below the line, and those of March do not.
 @test("the titles of all months stand on one line, and so do the names of the weekdays")
 sharedBaselines()
-  titled(month: int) -> Label = diagram(s"\\use{calendar}\\calendar{2027}{$month}").labels(0)
+  titled(month: int) -> Label = diagram(s"\\usepackage{calendar}\\calendar{2027}{$month}").labels(0)
   val (february, march) = (titled(2), titled(3))
   assertEq((february.text, march.text), ("February 2027", "March 2027"))
   assertEq((february.anchor, march.anchor), (Anchor.Baseline, Anchor.Baseline))
@@ -222,7 +222,7 @@ sharedBaselines()
 // In EB Garamond the 4 and the 6 are as unlike in height as figures are.
 @test("the numbers of the days in a row stand on one line")
 dayBaselines()
-  val week = days(raw"\typeface{ebgaramond}\calendar{2027}{6}").slice(19, 26)
+  val week = days(raw"\setmainfont{EB Garamond}\calendar{2027}{6}").slice(19, 26)
   assertEq(week.map(_.text), (20..26).map(_.toString).toVector)
   assert(week.forall(_.anchor == Anchor.Baseline))
   for day in week do assertNear(day.at.1, week(0).at.1, 0.001)
@@ -230,14 +230,14 @@ dayBaselines()
 @test("a calendar takes its month and its marked day from the day the document is set")
 monthOfToday()
   // the tests set their documents on December 26, 2026
-  val drawn = month(raw"\calendar today:{\the{today.day}} {\the{today.year}}{\the{today.month}}")
+  val drawn = month(raw"\calendar[today=\the{today.day}]{\the{today.year}}{\the{today.month}}")
   assertEq(drawn.texts.head, "December 2026")
   val number = drawn.label("26")
   assertNear(number.at.0 + number.box.width / 2.0, arcsIn(drawn.ops)(0).0, 0.001)
-  assertEq(discs(raw"\calendar today:{\the{today.day}} {\the{today.year}}{\the{today.month}}"), 1)
+  assertEq(discs(raw"\calendar[today=\the{today.day}]{\the{today.year}}{\the{today.month}}"), 1)
   assertEq(
     discs(
-      raw"\hsize 400pt\yearcalendar today:{\the{today.month}-\the{today.day}} {\the{today.year}}"
+      raw"\hsize 400pt\yearcalendar[today=\the{today.month}-\the{today.day}]{\the{today.year}}"
     ),
     1,
   )
@@ -245,6 +245,6 @@ monthOfToday()
 @test("the days of the weekend may be written with a capital")
 weekendCapitals() =
   assertEq(
-    regions(raw"\calendar weekend:{Friday SATURDAY} {2026}{6}"),
-    regions(raw"\calendar weekend:{friday saturday} {2026}{6}"),
+    regions(raw"\calendar[weekend=Friday SATURDAY]{2026}{6}"),
+    regions(raw"\calendar[weekend=friday saturday]{2026}{6}"),
   )

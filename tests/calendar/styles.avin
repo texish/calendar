@@ -25,7 +25,7 @@ private val red = "#ff0000"
 private june(settings: string) -> Box =
   firstPicture(using("calendar", settings + raw"\calendar{2026}{6}"))
 
-private val fonts = raw"\def headingfont {cinzel}\typeface{ebgaramond}\color{blue}"
+private val fonts = raw"\setfontfamily\headingfont{Cinzel}\setmainfont{EB Garamond}\color{blue}"
 
 @test("the words of a calendar are as the text around it, but for the typeface of its title")
 calendarText()
@@ -54,7 +54,7 @@ calendarStyles()
 )
 weekendStyle()
   val plain = june("")
-  val drawn = june(raw"\def calendarweekendstyle {\color{red}\fontsize{5}}")
+  val drawn = june(raw"\renewcommand{\calendarweekendstyle}{\color{red}\fontsize{5}}")
   for word in ["Sat", "Sun", "6", "7"] do
     assertEq(settingOf(drawn, word), settingOf(plain, word) with {size = 5.0, ink = red})
   for word in ["Mon", "Fri", "5", "8", "2026"] do
@@ -69,7 +69,7 @@ weekendDays()
     ("", Vector[string](), ["Sat", "Sun", "6", "7"]),
   ]
     for start in ["sunday", "monday"]
-      val drawn = june(raw"\def calendarweekendstyle {\color{red}}"
+      val drawn = june(raw"\renewcommand{\calendarweekendstyle}{\color{red}}"
         + s"\\set calendarweekend {$days}\\set calendarweekstart {$start}")
       for word in weekend do assertEq(inkOf(drawn, word), red, s"$word of '$days'")
       for word in others do assertEq(inkOf(drawn, word), black, s"$word of '$days'")
