@@ -3,7 +3,7 @@
 The package `calendar` draws the days of a month, or of a year.
 
 ```text
-\use{calendar}
+\usepackage{calendar}
 ```
 
 It comes with texish. A project with a manifest names it, with the version that it is set with:
@@ -26,21 +26,21 @@ have a tint, the weekend has a paler one, and the 19th stands on a dark disc.
 ## \calendar
 
 ```text
-\calendar options {year}{month}
+\calendar[options]{year}{month}
 ```
 
 The month is a number from 1 to 12.
 
 | Option | What it is | Default |
 |---|---|---|
-| `mark:` | the days to tint: `mark={3 10 17}` | none |
-| `today:` | the one day that stands out, on a disc | none |
-| `weekstart:` | the day that is in the first column | `calendarweekstart` |
-| `weekend:` | the days that are set apart, `weekend:{friday saturday}`; `{}` for none | `calendarweekend` |
-| `rows:` | for how many weeks there is room, so that months side by side are level at the foot | as many as the month has |
-| `width:` | how wide the whole is; the type and the cells are made to fit | by the type of the text |
-| `scale:` | the whole larger or smaller, its lines too | `1` |
-| `compact:` | `on` sets the days close together and without lines | `off` |
+| `mark` | the days to tint: `mark=3 10 17` | none |
+| `today` | the one day that stands out, on a disc | none |
+| `weekstart` | the day that is in the first column | `calendarweekstart` |
+| `weekend` | the days that are set apart, `weekend=friday saturday`; `weekend={}` for none | `calendarweekend` |
+| `rows` | for how many weeks there is room, so that months side by side are level at the foot | as many as the month has |
+| `width` | how wide the whole is; the type and the cells are made to fit | by the type of the text |
+| `scale` | the whole larger or smaller, its lines too | `1` |
+| `compact` | the days close together and without lines | `false` |
 
 The month in which a document is set, with its day on a disc:
 
@@ -57,20 +57,20 @@ Two months in one line, level at head and foot:
 ## \yearcalendar
 
 ```text
-\yearcalendar options {year}
+\yearcalendar[options]{year}
 ```
 
 Sets twelve months under the number of the year. It is as wide as the line. A day is written as its month and its number:
 `7-4` is the fourth of July.
 
-It takes the options of `\calendar`, but for `rows:`. These are different:
+It takes the options of `\calendar`, but for `rows`. These are different:
 
 | Option | What it is | Default |
 |---|---|---|
-| `columns:` | how many months stand side by side, from 1 to 12 | `3` |
-| `mark:`, `today:` | days as month and number: `mark={1-1 7-4 12-25}` | none |
-| `width:` | how wide the whole is | the width of the line |
-| `compact:` | `off` draws the lines around the days | `on` |
+| `columns` | how many months stand side by side, from 1 to 12 | `3` |
+| `mark`, `today` | days as month and number: `mark=1-1 7-4 12-25` | none |
+| `width` | how wide the whole is | the width of the line |
+| `compact` | `compact=false` draws the lines around the days | `true` |
 
 ```texish
 \yearcalendar[columns=4, mark=1-1 7-4 12-25]{2027}
@@ -87,7 +87,7 @@ The names are settings. The names of the weekdays go from Sunday on, whatever da
 \calendar{2027}{8}
 ```
 
-The options `weekstart:` and `weekend:` take the English names in every language, with a capital or without.
+The options `weekstart` and `weekend` take the English names in every language, with a capital or without.
 
 ## Settings
 
@@ -100,7 +100,7 @@ Set a word, a color or a list with `\set`, a length in `em` or a style with `\ne
 | `calendarmonthnames` | the names of the months | `January` to `December` |
 | `calendarweekdaynames` | the names of the weekdays, from Sunday on | `Sun` to `Sat` |
 | `calendarcellwidth`, `calendarcellheight` | the room of a day | `3.2em`, `2.7em` |
-| `calendarcompactwidth`, `calendarcompactheight` | the same with `compact:on`, and in a year | `2.2em`, `1.6em` |
+| `calendarcompactwidth`, `calendarcompactheight` | the same with `compact`, and in a year | `2.2em`, `1.6em` |
 | `calendartitleheight` | the room of the name of the month | `2.1em` |
 | `calendarheadheight` | the room of the names of the weekdays | `1.7em` |
 | `calendarpad` | from a number to the lines at its right and above it | `0.55em` |
@@ -109,8 +109,8 @@ Set a word, a color or a list with `\set`, a length in `em` or a style with `\ne
 | `calendarrulecolor` | the color of the lines | `drawingcolor` |
 | `calendartitlefill`, `calendarheadfill` | the areas behind the names of the month and of the weekdays | `none` |
 | `calendarweekendfill` | the columns of the weekend; `none` for no color | `drawingfill` |
-| `calendarmarkfill` | the days of `mark:`; `auto` is a darker tint of the page | `auto` |
-| `calendartodayfill` | the disc of `today:`; `auto` is the color of the text | `auto` |
+| `calendarmarkfill` | the days of `mark`; `auto` is a darker tint of the page | `auto` |
+| `calendartodayfill` | the disc of `today`; `auto` is the color of the text | `auto` |
 | `calendaryearstyle` | style of the year over its months | the typeface of headings, 2em, bold |
 | `calendartitlestyle` | style of the name of a month | the typeface of headings, 1.15em, bold |
 | `calendarheadstyle` | style of the names of the weekdays | `drawinglabelstyle` |
@@ -152,5 +152,5 @@ The first day of the week by a number, or by a name that is not English:
 
 ## What it does not do
 
-It knows no holidays: name them with `mark:`. It writes nothing into the days but their numbers, and has no numbers of the
+It knows no holidays: name them with `mark`. It writes nothing into the days but their numbers, and has no numbers of the
 weeks. The days are those of the Gregorian calendar, however early the year.

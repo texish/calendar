@@ -30,9 +30,9 @@ private val fonts = raw"\setfontfamily\headingfont{Cinzel}\setmainfont{EB Garamo
 @test("the words of a calendar are as the text around it, but for the typeface of its title")
 calendarText()
   val drawn = june(fonts)
-  assertEq(settingOf(drawn, "2026"), Setting("cinzel", 11.5, blue))
-  assertEq(settingOf(drawn, "Wed"), Setting("ebgaramond", 8.5, blue))
-  assertEq(settingOf(drawn, "8"), Setting("ebgaramond", 10.0, blue))
+  assertEq(settingOf(drawn, "2026"), Setting("Cinzel", 11.5, blue))
+  assertEq(settingOf(drawn, "Wed"), Setting("EB Garamond", 8.5, blue))
+  assertEq(settingOf(drawn, "8"), Setting("EB Garamond", 10.0, blue))
 
 @test("the title, the weekdays and the days of a calendar have each a style with its own ink")
 calendarStyles()
@@ -42,7 +42,7 @@ calendarStyles()
     ("calendarheadstyle", "Wed"),
     ("calendardaystyle", "8"),
   ]
-    val drawn = june(s"\\addto $style {\\fontsize{20}\\color{red}}")
+    val drawn = june(s"\\addto\\$style{\\fontsize{20}\\color{red}}")
     val changed = wordsIn(drawn).zip(wordsIn(plain)).filter((now, was) -> now != was).map(_.0)
     assert(changed.map(_.0) contains word)
     assert(changed.forall(_.1.size == 20.0))

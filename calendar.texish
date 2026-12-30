@@ -7,7 +7,7 @@
 //
 //     \yearcalendar[columns=3, mark=1-1 7-4 12-25]{2027}
 //
-// mark: has the days to tint, today: the one day that stands out, on a disc. In a year a day is its month and its
+// mark has the days to tint, today the one day that stands out, on a disc. In a year a day is its month and its
 // number, as in the dates of ISO 8601: 7-4 is the fourth of July.
 //
 // The month that the document is set in, with its day on a disc, and the year:
@@ -17,16 +17,16 @@
 //
 // The other options, of both commands:
 //
-//     weekstart:monday            the day that is in the first column
-//     weekend:{friday saturday}   the days that are set apart, as many as there are; {} for none
-//     width:200pt                 how wide the whole is: the type and the cells are made to fit. A year is as wide as the line
-//     scale:0.8                   the whole larger or smaller, its lines too
-//     compact:on                  the days close together and without lines, as they are in a year; compact:off for a year
-//                                 with lines
+//     weekstart=monday            the day that is in the first column
+//     weekend=friday saturday     the days that are set apart, as many as there are; {} for none
+//     width=200pt                 how wide the whole is: the type and the cells are made to fit. A year is as wide as the line
+//     scale=0.8                   the whole larger or smaller, its lines too
+//     compact                     the days close together and without lines, as they are in a year; compact=false for a
+//                                 year with lines
 //
 // and of \calendar alone:
 //
-//     rows:6                      how many weeks there is room for, so that months side by side are level at head and foot
+//     rows=6                      how many weeks there is room for, so that months side by side are level at head and foot
 //
 // The days are those of the Gregorian calendar, however early the year.
 
@@ -41,7 +41,7 @@
 
 \newcommand{\calendarcellwidth}{3.2em}                 // the room of a day
 \newcommand{\calendarcellheight}{2.7em}
-\newcommand{\calendarcompactwidth}{2.2em}              // the same with compact:on, and in a year
+\newcommand{\calendarcompactwidth}{2.2em}              // the same with compact, and in a year
 \newcommand{\calendarcompactheight}{1.6em}
 \newcommand{\calendartitleheight}{2.1em}               // the room of the name of the month
 \newcommand{\calendarheadheight}{1.7em}                // the room of the names of the weekdays
@@ -50,14 +50,14 @@
 \newcommand{\calendarrule}{0.4pt}                      // the thickness of the lines
 
 \newcommand{\calendarrulecolor}{\drawingcolor}         // the lines
-\set calendartitlefill {none}                  // behind the name of the month; none, or a color
-\set calendarheadfill {none}                   // behind the names of the weekdays; none, or a color
+\set calendartitlefill {none}                          // behind the name of the month; none, or a color
+\set calendarheadfill {none}                           // behind the names of the weekdays; none, or a color
 \newcommand{\calendarweekendfill}{\drawingfill}        // the columns of the weekend; none, auto or a color
-\set calendarmarkfill {auto}                   // the days of mark:; auto is a darker tint of the page
-\set calendartodayfill {auto}                  // the disc of today:; auto is the color of the text
+\set calendarmarkfill {auto}                           // the days of mark; auto is a darker tint of the page
+\set calendartodayfill {auto}                          // the disc of today; auto is the color of the text
 
-\newcommand{\calendaryearstyle}{\typeface{\headingfont}\fontsize{2em}\bfseries}      // the year over its months
-\newcommand{\calendartitlestyle}{\typeface{\headingfont}\fontsize{1.15em}\bfseries}  // the name of a month
+\newcommand{\calendaryearstyle}{\normalfont\headingfont\fontsize{2em}\bfseries}      // the year over its months
+\newcommand{\calendartitlestyle}{\normalfont\headingfont\fontsize{1.15em}\bfseries}  // the name of a month
 \newcommand{\calendarheadstyle}{\inplace\drawinglabelstyle}                          // the names of the weekdays
 \newcommand{\calendardaystyle}{\inplace\drawingstyle}                                // the numbers of the days
 \newcommand{\calendarweekendstyle}{}                                                 // those of the weekend, and its names, over that
@@ -67,10 +67,6 @@
 // Mistakes. \calendarCommand is the command that is being carried out.
 
 \newcommand{\calendarFail}[words]{\error{\textbackslash{}\calendarCommand: \words}}
-
-\newcommand{\calendarOn}[option, value]{
-  \if {value != "on" and value != "off"}\calendarFail{\option: is on or off, not '\value'}\fi
-  \the{value = "on"}}
 
 // Whether a text is a whole number, without a sign.
 \newcommand{\calendarIsNumber}[text]{
@@ -137,14 +133,14 @@
   \fi}
 
 // What the options of both commands say, for what is drawn after it.
-\newcommand{\calendarTake}[year, weekstart, weekend, compact]{
+\newcommand{\calendarTake}[year, weekstart, weekend, compact: value]{
   \if {not calendarIsNumber(year)}\calendarFail{'\year' is not a year}\fi
   \keep\set calendarYear = {year + 0}
   \keep\set calendarStart = {calendarWeekday("weekstart", weekstart)}
   \set free {\seq{}}
   \for\day{\words{\weekend}}{\set free = {append(free, calendarWeekday("weekend", day))}}
   \keep\set calendarFree = {free}
-  \keep\set calendarCompact = {calendarOn("compact", compact)}}
+  \keep\set calendarCompact = {compact}}
 
 // \calendarFit{width}{months}: the size of the type, and with it of all that goes by it, with which so many months in a
 // row are as wide as that. The cells then fill it to the point, though their width may be one that the type does not
@@ -169,7 +165,7 @@
 
 // \calendarScaled{scale}{…}: the drawing as a box in the line.
 \newcommand{\calendarScaled}[scale: value, body]{
-  \if {scale <= 0}\calendarFail{scale: is more than 0, not \the\scale}\fi
+  \if {scale <= 0}\calendarFail{scale is more than 0, not \the\scale}\fi
   \if {scale = 1}\mbox{\body}\else\mbox{\scalebox{\scale}{\body}}\fi}
 
 // ================================================================================
@@ -258,9 +254,9 @@
 // ================================================================================
 // The commands
 
-\newcommand{\calendar}[mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, rows: value = "auto", width: value = "auto", scale: value = 1, compact=off, year, month]{
+\newcommand{\calendar}[mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, rows: value = "auto", width: value = "auto", scale: value = 1, compact=false, year, month]{
   \set calendarCommand {calendar}
-  \calendarTake{\year}{\weekstart}{\weekend}{\compact}
+  \calendarTake{\year}{\weekstart}{\weekend}{compact}
   \if {not calendarIsNumber(month)}\calendarFail{the month is a number from 1 to 12, not '\month'}\fi
   \if {month < 1 or month > 12}\calendarFail{there is no month \month; they are 1 to 12}\fi
   \for\day{\words{\marks}}{\calendarCheckDay{month}{\day}}
@@ -268,7 +264,7 @@
   \if {given(today)}\calendarCheckDay{month}{\today}\set calendarToday = {today + 0}\fi
   \set weeks = {calendarWeeks(month)}
   \if {rows != "auto"}
-    \if {rows < weeks}\calendarFail{\the{nth(words(calendarmonthnames), month)} \the\calendarYear{} has \the\weeks{} rows, and rows: is \the\rows}\fi
+    \if {rows < weeks}\calendarFail{\the{nth(words(calendarmonthnames), month)} \the\calendarYear{} has \the\weeks{} rows, and rows is \the\rows}\fi
     \set weeks = {rows}
   \fi
   \calendarScaled{scale}{
@@ -287,10 +283,10 @@
   \if {month < 1 or month > 12}\calendarFail{there is no month \month{} for '\date'; they are 1 to 12}\fi
   \calendarCheckDay{month}{\the{parts[2]}}\the{month + 0} \the{parts[2] + 0}}
 
-\newcommand{\yearcalendar}[columns: value = 3, mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, width: value = hsize, scale: value = 1, compact=on, year]{
+\newcommand{\yearcalendar}[columns: value = 3, mark marks=, today=, weekstart=\calendarweekstart, weekend=\calendarweekend, width: value = hsize, scale: value = 1, compact=true, year]{
   \set calendarCommand {yearcalendar}
-  \calendarTake{\year}{\weekstart}{\weekend}{\compact}
-  \if {columns < 1 or columns > 12 or columns % 1 != 0}\calendarFail{columns: is a whole number from 1 to 12, not \the\columns}\fi
+  \calendarTake{\year}{\weekstart}{\weekend}{compact}
+  \if {columns < 1 or columns > 12 or columns % 1 != 0}\calendarFail{columns is a whole number from 1 to 12, not \the\columns}\fi
   \set dates {\seq{}}
   \for\date{\words{\marks}}{\set dates = {append(dates, calendarDate(date))}}
   \set chosen {0 0}
