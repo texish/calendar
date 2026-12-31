@@ -72,8 +72,11 @@ It takes the options of `\calendar`, but for `rows`. These are different:
 | `width` | how wide the whole is | the width of the line |
 | `compact` | `compact=false` draws the lines around the days | `true` |
 
+The type is made to fit the width. Three months side by side are what a page of letter paper has room for with the margins it
+has by itself. Four are for a wider text, as after `\geometry{margin=1in}`.
+
 ```texish
-\yearcalendar[columns=4, mark=1-1 7-4 12-25]{2027}
+\yearcalendar[mark=1-1 7-4 12-25]{2027}
 ```
 
 ## Another language
@@ -113,7 +116,7 @@ Set a word, a color or a list with `\set`, a length in `em` or a style with `\ne
 | `calendartodayfill` | the disc of `today`; `auto` is the color of the text | `auto` |
 | `calendaryearstyle` | style of the year over its months | the typeface of headings, 2em, bold |
 | `calendartitlestyle` | style of the name of a month | the typeface of headings, 1.15em, bold |
-| `calendarheadstyle` | style of the names of the weekdays | `drawinglabelstyle` |
+| `calendarheadstyle` | style of the names of the weekdays; they are drawn smaller where they would run together | `drawinglabelstyle` |
 | `calendardaystyle` | style of the numbers of the days | `drawingstyle` |
 | `calendarweekendstyle` | style of those of the weekend, over that | empty |
 | `calendartodaystyle` | style of the number on the disc, over that | the color of the page |

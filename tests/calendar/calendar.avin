@@ -146,10 +146,11 @@ compactMonth()
 
 @test("a year has twelve months, in columns as wide as the line")
 wholeYear()
-  val year = diagram(raw"\usepackage{calendar}\hsize 400pt\yearcalendar{2027}")
+  // names of two letters have room, and are left as they are
+  val year = diagram(raw"\usepackage{calendar}\set calendarweekdaynames {Su Mo Tu We Th Fr Sa}\hsize 400pt\yearcalendar{2027}")
   assertNear(year.box.width, 400.0, 0.001)
   assertEq(year.texts.head, "2027")
-  assertEq(year.texts.count(_ == "Wed"), 12)
+  assertEq(year.texts.count(_ == "We"), 12)
   assertEq(year.texts.count(_ == "28"), 12)
   assertEq(year.texts.count(_ == "31"), 7)
   val (january, march, april) = (year.label("January"), year.label("March"), year.label("April"))
@@ -163,6 +164,20 @@ wholeYear()
   val four = diagram(raw"\usepackage{calendar}\hsize 400pt\yearcalendar[columns=4]{2027}")
   assertNear(four.label("April").at.1, four.label("January").at.1, 0.001)
   assertNear(four.box.width, 400.0, 0.001)
+
+@test("the names of the weekdays do not run together, however wide they are")
+namesApart()
+  // in a cell of 22 the names are 17.6 wide at most, which is four fifths of it
+  names(options: string) -> Vector[Label] =
+    month(
+      s"\\set calendarweekdaynames {So Montag Di Mittwoch Do Fr Sa}\\calendar$options{2026}{6}"
+    ).labels.slice(1, 8)
+  val close = names("[compact]")
+  assertNear(close.map(_.box.width).max, 17.6, 0.01)
+  for (left, right) in close.zip(close.drop(1)) do assert(right.at.0 - rightEdge(left) > 4.3)
+  // names that have room keep the size that their style gives them
+  val short = raw"\set calendarweekdaynames {So Mo Di Mi Do Fr Sa}"
+  assertEq(month(short + raw"\calendar[compact]{2026}{6}").texts.slice(1, 3), ["So", "Mo"])
 
 @test("the days of a year to mark are its months with their numbers")
 yearMarks()

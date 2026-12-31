@@ -168,6 +168,16 @@
   \if {scale <= 0}\calendarFail{scale is more than 0, not \the\scale}\fi
   \if {scale = 1}\mbox{\body}\else\mbox{\scalebox{\scale}{\body}}\fi}
 
+// How large the names of the weekdays are of the size that their style gives them: 1, and less where the widest would fill
+// more than four fifths of its column, so that they do not run together. They are drawn smaller and not set in smaller type,
+// since a typeface that has cuts for small sizes is wider in those.
+\newcommand{\calendarNamesPart}{
+  \set widest = {0}
+  \for\name{\words{\calendarweekdaynames}}{
+    \setbox calendarName \hbox{\inplace\calendarheadstyle\name}
+    \set widest = {max(widest, calendarPoints(wd("calendarName")))}}
+  \the{\if {widest = 0}1\else\the{min(1, 0.8 * calendarCellW / widest)}\fi}}
+
 // ================================================================================
 // \calendarMonth{month}{weeks}{title}{marked days}: draws a month, with \calendarToday on a disc, or no day where that
 // is 0. Its upper left corner is at (0, 0).
@@ -192,11 +202,12 @@
   \for\day{\marked}{\calendarTinted{day}}
   \calendarLines
   \levelwords{calendarW / 2}{-calendarTitleH / 2}{\calendartitlestyle}{\title}
+  \set part = {\calendarNamesPart}
   \for\column{\range{0}{6}}{
     \set weekday = {(calendarStart + column) % 7}
     \levelwords{(column + 0.5) * calendarCellW}{-calendarTitleH - calendarHeadH / 2}
       {\calendarheadstyle\if {weekday in calendarFree}\inplace\calendarweekendstyle\fi}
-      {\the{nth(words(calendarweekdaynames), weekday + 1)}}}
+      {\if {part < 1}\scalebox{\part}{\the{nth(words(calendarweekdaynames), weekday + 1)}}\else\the{nth(words(calendarweekdaynames), weekday + 1)}\fi}}
   \for\day{\range{1}{\calendarDays}}{\calendarDay{day}}}
 
 // Where a day is: \calendarX and \calendarY are the left and the top of its cell, \calendarRight the right end of its
