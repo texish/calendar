@@ -128,7 +128,7 @@ widths()
   assertNear(half.box.height, month(raw"\calendar{2026}{6}").box.height / 2.0, 0.001)
   widthOf(options: string) -> string =
     attempted(
-      s"\\usepackage{calendar}\\setbox b \\hbox{\\calendar$options{2026}{6}}\\set wide {\\wd b}"
+      s"\\usepackage{calendar}\\setbox other \\hbox{\\calendar$options{2026}{6}}\\set wide {\\wd other}"
     )
       .sound
       .value("wide")
